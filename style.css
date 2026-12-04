@@ -350,6 +350,33 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
 .article code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: .92em; }
 .article .back { margin-top: 40px; }
 
+
+/* ===== 404 ===== */
+.e404 { min-height: 70vh; display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 48px; padding-bottom: 96px; }
+.e404-art { flex: 1 1 360px; max-width: 520px; }
+.e404-art svg { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.e404-text { flex: 1 1 340px; display: flex; flex-direction: column; gap: 16px; }
+.e404-code { font-family: var(--pixel); font-size: 14px; color: var(--accent); }
+.e404-text h1 { font-size: clamp(36px, 5vw, 56px); }
+.e404-text p { font-size: 18px; color: var(--muted); max-width: 42ch; }
+.e404-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.k-desk { fill: var(--accent); }
+.k-frame { fill: #3A3F4B; }
+.k-screen { fill: #12151C; }
+.k-z { fill: #6B7280; }
+.k-led { fill: #4B5060; }
+.k-cable { fill: #2B2E36; }
+.k-ink { fill: #2E211B; }
+.k-mug { fill: #F4EFE6; }
+.k-empty { fill: #3A2A20; }
+.k-coffee { fill: #6B3F1D; }
+.k-plug { fill: #8A8F99; }
+.k-prong { fill: #C9CCD2; }
+.k-outlet { fill: #F4EFE6; }
+.k-spark { fill: #E0A040; }
+.btn-outline { border: 2px solid var(--border); color: var(--text); background: transparent; }
+.btn-outline:hover { background: var(--surface); }
+
 @media (max-width: 640px) {
     body { font-size: 16px; padding-bottom: 76px; }
 
@@ -459,7 +486,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
         background: var(--band); border-top: 2px solid var(--border);
     }
     .bottom-bar a {
-        flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px;
+        flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px;
         color: var(--band-text); font-weight: 600; text-decoration: none; border-radius: var(--radius);
     }
     .bottom-bar .bb-cta { background: var(--primary); color: var(--on-primary); font-weight: 700; border: 2px solid var(--band-text); }
