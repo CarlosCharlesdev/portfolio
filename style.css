@@ -535,3 +535,5 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
     .offer li { box-shadow: 3px 3px 0 var(--shadow); }
     .hero .contact-actions .btn-demo, .hero .contact-actions .btn { flex: 1 1 100%; justify-content: center; }
 }
+.offer .offer-main { grid-column: 1 / -1; background: var(--primary); color: var(--on-primary); }
+.offer .offer-main h3 { font-size: 27px; }
