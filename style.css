@@ -595,3 +595,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
 .offer .offer-main .offer-icon { background: var(--on-primary); color: var(--primary); }
 .offer li .badge { margin-top: auto; }
 .offer li p:not(.badge) { margin-bottom: 6px; }
+
+/* Que vaga procuro (versão recrutador) */
+.seeking { max-width: 56ch; padding: 10px 0 10px 16px; border-left: 4px solid var(--primary); font-size: 17px; }
+@media (max-width: 640px) {
+    .about .proofs li { white-space: normal; flex: 1 1 auto; }
+}
