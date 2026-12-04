@@ -589,3 +589,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
     .about-photo { width: 88px; height: 88px; }
     .about .proofs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
 }
+
+/* Ícones em pixel art dos serviços */
+.offer-icon { width: 48px; height: 48px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); border: 2px solid var(--border); border-radius: var(--radius); margin-bottom: 4px; }
+.offer .offer-main .offer-icon { background: var(--on-primary); color: var(--primary); }
+.offer li .badge { margin-top: auto; }
+.offer li p:not(.badge) { margin-bottom: 6px; }
