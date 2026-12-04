@@ -18,8 +18,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;500;600;700&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=20261204c">
-    <script src="../tema.js?v=20261204c"></script>
+    <link rel="stylesheet" href="../style.css?v=20261204e">
+    <script src="../tema.js?v=20261204e"></script>
 </head>
 <body>
     <header class="site-header">
@@ -38,9 +38,9 @@
     </header>
     <main id="conteudo" class="container">
         <article class="article">
-            <p class="note-date"><time datetime="2026-12-04">4 dez 2026</time> · Java · Back-end</p>
+            <p class="note-date"><time datetime="2026-12-04">4 dez 2026</time> · Java · Back-end · 2 min de leitura</p>
             <h1>Migrando um ERP para o Java 21: os tipos que quebraram e o CNPJ com letras</h1>
-            <p class="lede">Trabalho no GPI, um ERP de gestão pública usado por prefeituras. Participei de uma das frentes da migração do sistema para o Java 21, e as duas partes que ficaram comigo foram as mais "invisíveis": tipos de dados que não batiam e o CNPJ que passou a ter letras.</p>
+            <p class="lede">Trabalho num ERP de gestão pública usado por prefeituras. Participei de uma das frentes da migração do sistema para o Java 21, e as duas partes que ficaram comigo foram as mais "invisíveis": tipos de dados que não batiam e o CNPJ que passou a ter letras.</p>
 
             <h2>Quando String não é número (nem data)</h2>
             <p>Depois da migração, várias consultas que passavam pelo Hibernate nos services e repositories começaram a dar erro de tipo. Os casos mais comuns eram dois:</p>
@@ -59,12 +59,15 @@
 
             <h2>O CNPJ que passou a ter letras</h2>
             <p>A outra parte foi preparar o sistema para o CNPJ alfanumérico. A Receita Federal começou a emitir, a partir de julho de 2026, CNPJs que misturam letras e números nas primeiras posições, mantendo os 14 caracteres e os dois dígitos verificadores numéricos. Os CNPJs antigos continuam valendo, então o sistema precisa aceitar os dois formatos ao mesmo tempo.</p>
-            <p>No GPI, a validação de CNPJ era feita em String, e em alguns pontos havia verificações manuais que esperavam só números. Cada um desses pontos quebraria com um CNPJ que tem letra.</p>
+            <p>No sistema, a validação de CNPJ era feita em String, e em alguns pontos havia verificações manuais que esperavam só números. Cada um desses pontos quebraria com um CNPJ que tem letra.</p>
             <p>Esta foi a parte que deu mais trabalho, e não pela complexidade de cada correção: pelo tamanho do sistema. Primeiro foi preciso achar todos os lugares que validavam ou tratavam CNPJ, e só depois refatorar cada verificação para aceitar o novo formato.</p>
 
             <h2>O que fica</h2>
             <p>Os dois problemas tinham a mesma raiz: o mesmo dado tratado de jeitos diferentes em partes diferentes do sistema. Um número guardado como texto aqui, uma data como String ali, um CNPJ validado à mão em vários lugares. Enquanto nada muda, isso passa despercebido. Numa migração, ou quando uma regra de fora muda, aparece tudo de uma vez.</p>
-            <p class="back"><a href="./">← Todas as notas</a></p>
+            <nav class="note-nav" aria-label="Outras notas">
+            <a class="note-prev" href="pipeline-ci-portfolio.html"><span>← Nota anterior</span>O pipeline de CI do meu portfólio</a>
+            </nav>
+            <p class="back"><a href="./">Todas as notas</a></p>
         </article>
     </main>
     <footer class="container site-footer">

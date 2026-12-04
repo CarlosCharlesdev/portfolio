@@ -1,0 +1,12 @@
+# Mantém as ferramentas do pipeline (GitHub Actions) atualizadas e sem vulnerabilidades conhecidas.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    labels:
+      - "dependencias"
+    commit-message:
+      prefix: "ci"
