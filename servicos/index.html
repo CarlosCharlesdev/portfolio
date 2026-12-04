@@ -7,9 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carlos Charles | Sistemas para o seu negócio</title>
     <meta name="description" content="Carlos Charles cria e desenvolve sistemas e sites sob medida para o seu negócio, em Porto Velho (RO) e a distância.">
-    <meta property="og:title" content="Carlos Charles | Sistemas para o seu negócio">
-    <meta property="og:description" content="Menos planilha, menos esquecimento e mais tempo para cuidar do negócio.">
-    <meta property="og:image" content="https://carloscharlesdev.cloud/og-image.png">
+    <meta property="og:title" content="Sistemas sob medida para o seu negócio | Carlos Charles">
+    <meta property="og:description" content="Estoque, pedidos, atendimento no WhatsApp e o que mais a sua empresa precisar. Fale direto comigo.">
+    <meta property="og:image" content="https://carloscharlesdev.cloud/og-servicos.png">
+    <meta property="og:image:alt" content="Sistemas sob medida para o seu negócio: pedido enviado sozinho ao fornecedor pelo WhatsApp">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:type" content="website">
@@ -24,8 +25,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;500;600;700&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=20261204h">
-    <script src="../tema.js?v=20261204h"></script>
+    <link rel="stylesheet" href="../style.css?v=20261204i">
+    <script src="../tema.js?v=20261204i"></script>
 </head>
 <body>
 
@@ -46,7 +47,7 @@
                         <li><a href="#contato">Contato</a></li>
                     </ul>
                 </nav>
-                <button type="button" class="theme-cycle" aria-label="Trocar tema da página"><span class="tc-dot" aria-hidden="true"></span><span id="tema-rotulo">auto</span></button>
+                <button type="button" class="theme-cycle"><span class="tc-dot" aria-hidden="true"></span><span class="sr-only">Tema da página: </span><span id="tema-rotulo">auto</span></button>
                 <div class="theme-switch" role="group" aria-label="Tema da página">
                     <button type="button" data-tema="auto">auto</button>
                     <button type="button" data-tema="manha">manhã</button>
@@ -59,7 +60,7 @@
 
     <main id="conteudo">
         <!-- APRESENTAÇÃO -->
-        <section id="inicio" class="container hero">
+        <section id="inicio" class="container hero hero-cliente">
             <div class="audience-wrap">
                 <nav class="audience" aria-label="Versão do site">
                     <a href="./" aria-current="page">Quero contratar</a>
@@ -79,13 +80,9 @@
                     <a class="btn btn-outline" href="#exemplo">Ver um sistema funcionando</a>
                 </div>
             </div>
-            <figure class="hero-scene">
-                <div class="scene card card-lg">
-                    <img class="scene-img scene-manha" src="../pixel/manha.svg" alt="Pixel art de manhã: notebook, caneca de café e janela com sol" width="384" height="288">
-                    <img class="scene-img scene-tarde" src="../pixel/tarde.svg" alt="Pixel art à tarde: notebook, caneca de café e janela com pôr do sol" width="384" height="288">
-                    <img class="scene-img scene-noite" src="../pixel/noite.svg" alt="Pixel art à noite: notebook, caneca de café e janela com lua e estrelas" width="384" height="288">
-                </div>
-                <figcaption><span class="status-dot" aria-hidden="true"></span><span>Atendo em Porto Velho e a distância, pelo WhatsApp.</span></figcaption>
+            <figure class="hero-scene hero-print">
+                <div class="shot card"><img src="../sage-whatsapp.jpg" alt="Pedido de compra enviado automaticamente pelo sistema no WhatsApp, com itens e quantidades. O nome do cliente foi ocultado." width="525" height="304"></div>
+                <figcaption><span class="status-dot" aria-hidden="true"></span><span>Pedido que o sistema manda sozinho ao fornecedor, todo dia, num restaurante de verdade.</span></figcaption>
             </figure>
         </section>
 
@@ -113,7 +110,6 @@
                 <article class="project">
                     <div class="project-media">
                         <div class="project-img card"><img src="../sage.jpg" alt="Tela do S.A.G.E mostrando o custo, o preço de venda e o lucro de cada lanche" loading="lazy" width="1520" height="950"></div>
-                        <figure class="shot card"><img src="../sage-whatsapp.jpg" alt="Pedido de compra enviado automaticamente pelo S.A.G.E no WhatsApp, com itens e quantidades. O nome do cliente foi ocultado." loading="lazy" width="525" height="304"><figcaption>O pedido que o sistema manda sozinho ao fornecedor pelo WhatsApp.</figcaption></figure>
                     </div>
                     <div class="project-body">
                         <p class="badge"><span class="status-dot" aria-hidden="true"></span>Em uso, com cliente ativo</p>
@@ -155,6 +151,22 @@
                         <a class="btn-demo" href="https://wa.me/556992700080?text=Oi%20Carlos%21%20Vi%20o%20atendente%20virtual%20no%20seu%20site%20e%20quero%20uma%20demonstra%C3%A7%C3%A3o." target="_blank" rel="noopener">Pedir uma demonstração</a>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <!-- QUEM FAZ -->
+        <section id="quem-faz" class="container section">
+            <div class="card about">
+                <img class="about-photo" src="../foto-avatar.jpg" alt="Foto de Carlos Charles" width="120" height="120" loading="lazy">
+                <div class="about-text">
+                    <h2>Quem faz o seu sistema</h2>
+                    <p>Sou o Carlos, desenvolvedor de Porto Velho. No meu trabalho, ajudo a evoluir um sistema usado por prefeituras. Por conta própria, crio sistemas para pequenas empresas, como o S.A.G.E.</p>
+                    <p>Você fala direto comigo, do primeiro café até o sistema funcionando. Sem intermediário e sem central de atendimento.</p>
+                    <ul class="proofs" role="list" aria-label="Destaques">
+                        <li><strong>S.A.G.E</strong> em uso, com cliente ativo</li>
+                        <li><strong>2º lugar</strong> no Béra Hackathon 2025</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -224,6 +236,6 @@
         <span class="footer-links"><a href="../">Versão para recrutadores</a> <a href="#inicio">Voltar ao topo</a></span>
     </footer>
 
-    <script src="../script.js?v=20261204h"></script>
+    <script src="../script.js?v=20261204i"></script>
 </body>
 </html>

@@ -565,3 +565,27 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
         @keyframes dica { 0%, 100% { transform: translateX(-50%); } 50% { transform: translate(-50%, 4px); } }
     }
 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Versão cliente: a print do pedido no WhatsApp no lugar do desenho */
+.hero-print .shot { box-shadow: 8px 8px 0 var(--shadow); }
+.hero-print figcaption { margin-top: 0; }
+
+/* Quem faz */
+.about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; padding: 32px; box-shadow: 6px 6px 0 var(--shadow); }
+.about-photo { width: 120px; height: 120px; object-fit: cover; border-radius: var(--radius); border: 2px solid var(--border); box-shadow: 4px 4px 0 var(--shadow); }
+.about-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; max-width: 64ch; }
+.about-text h2 { margin-bottom: 0; }
+
+/* Tablet: o desenho do topo não ocupa a tela inteira */
+@media (min-width: 641px) and (max-width: 1000px) {
+    .hero-scene { max-width: 520px; }
+}
+@media (max-width: 640px) {
+    .hero-cliente .hero-scene { order: 0; margin: 0; flex-basis: 100%; }
+    .hero-cliente .hero-scene figcaption { padding: 12px 0 0; }
+    .about { padding: 24px 20px; box-shadow: 3px 3px 0 var(--shadow); }
+    .about-photo { width: 88px; height: 88px; }
+    .about .proofs { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+}
