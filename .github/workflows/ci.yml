@@ -37,6 +37,7 @@ jobs:
             --exclude 'linkedin\.com'
             --exclude 'wa\.me'
             --exclude 'api\.whatsapp\.com'
+            --exclude 'carloscharlesdev\.cloud'
             --exclude-path _backup_antes_redesign
             index.html en/index.html notas/*.html
           fail: true
