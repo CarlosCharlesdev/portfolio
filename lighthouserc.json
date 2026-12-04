@@ -5,7 +5,8 @@
       "url": [
         "http://localhost/index.html",
         "http://localhost/en/index.html",
-        "http://localhost/notas/index.html"
+        "http://localhost/notas/index.html",
+        "http://localhost/notas/migracao-java-21.html"
       ],
       "numberOfRuns": 1
     },

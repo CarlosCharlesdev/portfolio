@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tarde">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrando um ERP para o Java 21: os tipos que quebraram e o CNPJ com letras | Carlos Charles</title>
+    <meta name="description" content="O que encontrei na frente de migração de um ERP de gestão pública para o Java 21: erros de tipo no Hibernate entre String, número e data, e a adaptação para o CNPJ alfanumérico.">
+    <link rel="canonical" href="https://carloscharlesdev.cloud/notas/migracao-java-21.html">
+    <meta property="og:title" content="Migrando um ERP para o Java 21: os tipos que quebraram e o CNPJ com letras | Carlos Charles">
+    <meta property="og:description" content="O que encontrei na frente de migração de um ERP de gestão pública para o Java 21: erros de tipo no Hibernate entre String, número e data, e a adaptação para o CNPJ alfanumérico.">
+    <meta property="og:image" content="https://carloscharlesdev.cloud/og-image.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon-64.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;500;600;700&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20261204c">
+    <script src="../tema.js?v=20261204c"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="../" class="brand">
+                <svg class="mug" viewBox="0 0 10 10" width="24" height="24" aria-hidden="true"><rect class="steam" x="3" y="0" width="1" height="1"/><rect class="steam" x="5" y="1" width="1" height="1"/><rect class="steam" x="4" y="2" width="1" height="1"/><rect class="mug-body" x="1" y="3" width="6" height="6"/><rect class="coffee" x="2" y="3" width="4" height="1"/><rect class="mug-body" x="7" y="4" width="2" height="1"/><rect class="mug-body" x="8" y="5" width="1" height="2"/><rect class="mug-body" x="7" y="7" width="2" height="1"/></svg>
+                Carlos Charles
+            </a>
+            <nav aria-label="Notas">
+                <ul class="nav">
+                    <li><a href="./">Notas</a></li>
+                    <li><a href="../">Portfólio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="conteudo" class="container">
+        <article class="article">
+            <p class="note-date"><time datetime="2026-12-04">4 dez 2026</time> · Java · Back-end</p>
+            <h1>Migrando um ERP para o Java 21: os tipos que quebraram e o CNPJ com letras</h1>
+            <p class="lede">Trabalho no GPI, um ERP de gestão pública usado por prefeituras. Participei de uma das frentes da migração do sistema para o Java 21, e as duas partes que ficaram comigo foram as mais "invisíveis": tipos de dados que não batiam e o CNPJ que passou a ter letras.</p>
+
+            <h2>Quando String não é número (nem data)</h2>
+            <p>Depois da migração, várias consultas que passavam pelo Hibernate nos services e repositories começaram a dar erro de tipo. Os casos mais comuns eram dois:</p>
+            <ul class="pixel-list">
+                <li><span><strong>String e número trocados</strong>, principalmente em IDs: o valor chegava como texto numa coluna numérica, ou o contrário.</span></li>
+                <li><span><strong>Datas guardadas como texto</strong>: em partes do sistema a data era tratada como String, enquanto no banco ou em outra camada ela era do tipo Data.</span></li>
+            </ul>
+            <p>A boa notícia: a maioria foi tranquila de resolver. Em boa parte dos casos bastava tirar as aspas que transformavam o valor em texto na consulta. Quando os tipos precisavam mesmo ser diferentes, a saída era converter de forma explícita, com CAST.</p>
+            <pre><code>// Exemplo simplificado, não é o código do sistema.
+// O campo &quot;codigo&quot; é numérico no banco, mas a consulta comparava com texto:
+&quot;SELECT e FROM Entidade e WHERE e.codigo = &#x27;&quot; + codigo + &quot;&#x27;&quot;
+
+// Correção: comparar com o tipo certo, sem as aspas,
+// ou converter explicitamente com CAST quando os tipos precisam mesmo ser diferentes.
+&quot;SELECT e FROM Entidade e WHERE e.codigo = :codigo&quot;</code></pre>
+
+            <h2>O CNPJ que passou a ter letras</h2>
+            <p>A outra parte foi preparar o sistema para o CNPJ alfanumérico. A Receita Federal começou a emitir, a partir de julho de 2026, CNPJs que misturam letras e números nas primeiras posições, mantendo os 14 caracteres e os dois dígitos verificadores numéricos. Os CNPJs antigos continuam valendo, então o sistema precisa aceitar os dois formatos ao mesmo tempo.</p>
+            <p>No GPI, a validação de CNPJ era feita em String, e em alguns pontos havia verificações manuais que esperavam só números. Cada um desses pontos quebraria com um CNPJ que tem letra.</p>
+            <p>Esta foi a parte que deu mais trabalho, e não pela complexidade de cada correção: pelo tamanho do sistema. Primeiro foi preciso achar todos os lugares que validavam ou tratavam CNPJ, e só depois refatorar cada verificação para aceitar o novo formato.</p>
+
+            <h2>O que fica</h2>
+            <p>Os dois problemas tinham a mesma raiz: o mesmo dado tratado de jeitos diferentes em partes diferentes do sistema. Um número guardado como texto aqui, uma data como String ali, um CNPJ validado à mão em vários lugares. Enquanto nada muda, isso passa despercebido. Numa migração, ou quando uma regra de fora muda, aparece tudo de uma vez.</p>
+            <p class="back"><a href="./">← Todas as notas</a></p>
+        </article>
+    </main>
+    <footer class="container site-footer">
+        <p>Carlos Charles. Escrito em Porto Velho, com bastante café.</p>
+        <a href="../">Voltar ao portfólio</a>
+    </footer>
+</body>
+</html>
