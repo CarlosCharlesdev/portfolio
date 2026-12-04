@@ -333,6 +333,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
 
 /* ===== Celular ===== */
 
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
 /* ===== Notas ===== */
 .notes { padding-top: 48px; padding-bottom: 96px; }
 .notes h1, .article h1 { font-size: clamp(36px, 5vw, 54px); margin-bottom: 12px; }

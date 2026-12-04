@@ -31,8 +31,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261204e">
-    <script src="tema.js?v=20261204e"></script>
+    <link rel="stylesheet" href="style.css?v=20261204f">
+    <script src="tema.js?v=20261204f"></script>
 </head>
 <body>
 
@@ -195,14 +195,25 @@
                     <h3>Com o que eu trabalho</h3>
                     <dl>
                         <div><dt>Back-end</dt><dd>Java 8 a 21, Spring Boot, Jakarta EE / Java EE (EJB, JPA/Hibernate), WildFly, Node.js, APIs REST</dd></div>
-                        <div><dt>Infra e DevOps</dt><dd>Linux, VPS, Docker e Docker Compose, systemd, Nginx, HTTPS com Certbot, Bash, Git e GitLab, Maven</dd></div>
-                        <div><dt>Segurança</dt><dd>Credenciais fora do código, senhas com bcrypt, revisão de portas expostas, proteção contra prompt injection, cursos de CTF e análise de malware (RNP)</dd></div>
-                        <div><dt>Front-end</dt><dd>Vue.js 3, Vite, GWT, JavaScript, HTML e CSS, Tailwind CSS</dd></div>
-                        <div><dt>Dados</dt><dd>PostgreSQL (modelagem e otimização), MySQL, MongoDB, Redis, JasperReports, backup com pg_dump</dd></div>
+                        <div><dt>Infra e DevOps</dt><dd>Linux, VPS, Docker e Docker Compose, systemd, Nginx, HTTPS com Certbot, Bash, Git e GitLab, Maven, GitHub Actions (CI), Dependabot</dd></div>
+                        <div><dt>Segurança</dt><dd>Varredura de segredos com gitleaks, Content-Security-Policy, credenciais fora do código, senhas com bcrypt, revisão de portas expostas, proteção contra prompt injection, cursos de CTF e análise de malware (RNP)</dd></div>
+                        <div><dt>Front-end</dt><dd>Vue.js 3, Vite, GWT, JavaScript, HTML e CSS</dd></div>
+                        <div><dt>Dados</dt><dd>PostgreSQL (modelagem e otimização), MySQL, Redis, JasperReports, backup com pg_dump</dd></div>
                         <div><dt>IA e integrações</dt><dd>LLM local com Ollama, OpenAI API, integração com WhatsApp, arquitetura multiempresa</dd></div>
                     </dl>
                 </div>
             </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona" class="container section">
+            <h2>Como funciona um projeto comigo</h2>
+            <p class="section-lead">Para quem nunca contratou um sistema: três passos, sem surpresa no caminho.</p>
+            <ol class="steps">
+                <li class="card"><span class="step-n" aria-hidden="true">1</span><h3>Conversa</h3><p>Você me conta como o negócio funciona hoje e onde perde tempo ou dinheiro. Pode ser pelo WhatsApp.</p></li>
+                <li class="card"><span class="step-n" aria-hidden="true">2</span><h3>Demonstração</h3><p>Mostro o sistema funcionando com o seu caso, antes de qualquer compromisso.</p></li>
+                <li class="card"><span class="step-n" aria-hidden="true">3</span><h3>Implantação</h3><p>Coloco o sistema no ar com segurança e ajudo a equipe nos primeiros dias de uso.</p></li>
+            </ol>
         </section>
 
         <!-- JORNADA -->
@@ -234,6 +245,7 @@
                     <ul class="pixel-list job-points">
                         <li>Me preparando para a certificação AWS Cloud Practitioner</li>
                         <li>Já aplico na prática no S.A.G.E: Linux, Docker, systemd, Nginx, deploy e backup</li>
+                        <li>Montei o pipeline de CI deste site: validação de HTML, links, varredura de segredos (gitleaks) e Lighthouse, com Dependabot</li>
                     </ul>
                 </li>
                 <li class="card job">
@@ -306,17 +318,6 @@
             </div>
         </section>
 
-        <!-- COMO FUNCIONA -->
-        <section id="como-funciona" class="container section">
-            <h2>Como funciona um projeto comigo</h2>
-            <p class="section-lead">Para quem nunca contratou um sistema: três passos, sem surpresa no caminho.</p>
-            <ol class="steps">
-                <li class="card"><span class="step-n" aria-hidden="true">1</span><h3>Conversa</h3><p>Você me conta como o negócio funciona hoje e onde perde tempo ou dinheiro. Pode ser pelo WhatsApp.</p></li>
-                <li class="card"><span class="step-n" aria-hidden="true">2</span><h3>Demonstração</h3><p>Mostro o sistema funcionando com o seu caso, antes de qualquer compromisso.</p></li>
-                <li class="card"><span class="step-n" aria-hidden="true">3</span><h3>Implantação</h3><p>Coloco o sistema no ar com segurança e ajudo a equipe nos primeiros dias de uso.</p></li>
-            </ol>
-        </section>
-
         <!-- CONTATO -->
         <section id="contato" class="container section contact-wrap">
             <div class="contact">
@@ -349,9 +350,9 @@
 
     <footer class="container site-footer">
         <p>© <span id="ano">2026</span> Carlos Charles. Feito em Porto Velho, com bastante café.</p>
-        <a href="#inicio">Voltar ao topo</a>
+        <span class="footer-links"><a href="https://github.com/CarlosCharlesdev/portfolio" target="_blank" rel="noopener">Código deste site</a> <a href="#inicio">Voltar ao topo</a></span>
     </footer>
 
-    <script src="script.js?v=20261204e"></script>
+    <script src="script.js?v=20261204f"></script>
 </body>
 </html>
