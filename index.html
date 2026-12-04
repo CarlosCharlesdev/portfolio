@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261123e">
+    <link rel="stylesheet" href="style.css?v=20261204a">
     <script>
         /* Define o tema antes de pintar a página (evita piscar). */
         (function () {
@@ -91,7 +91,7 @@
                         <span class="path-go">Ver experiência e currículo</span>
                     </a>
                 </div>
-                <ul class="proofs" aria-label="Destaques">
+                <ul class="proofs" role="list" aria-label="Destaques">
                     <li><strong>S.A.G.E</strong> em produção, com cliente ativo</li>
                     <li><strong>2º lugar</strong> no Béra Hackathon 2025</li>
                     <li><strong>Migração para o Java 21</strong> na E&amp;L</li>
@@ -108,7 +108,7 @@
         </section>
 
         <div class="stack-band">
-            <ul class="container" aria-label="Tecnologias principais">
+            <ul class="container" role="list" aria-label="Tecnologias principais">
                 <li>Java 21</li><li>Spring Boot</li><li>Vue.js</li><li>PostgreSQL</li><li>Linux</li><li>Docker</li><li>Nginx</li><li>Segurança</li>
             
                 <li class="dup" aria-hidden="true">Java 21</li><li class="dup" aria-hidden="true">Jakarta EE</li><li class="dup" aria-hidden="true">Spring Boot</li><li class="dup" aria-hidden="true">Vue.js</li><li class="dup" aria-hidden="true">PostgreSQL</li><li class="dup" aria-hidden="true">JasperReports</li><li class="dup" aria-hidden="true">Linux e Nginx</li><li class="dup" aria-hidden="true">Git</li>
@@ -142,6 +142,7 @@
                             <li>Multiempresa, com o ciclo todo feito por mim: modelagem, API REST, interface e infraestrutura</li>
                             <li>Infraestrutura em VPS Linux: Docker Compose com reinício automático, back-end como serviço systemd que volta sozinho em menos de 1 minuto após reiniciar o servidor, Nginx com HTTPS, deploy por script, backup com pg_dump e credenciais fora do código</li>
                         </ul>
+                        <figure class="shot card"><img src="sage-whatsapp.jpg" alt="Pedido de compra enviado automaticamente pelo S.A.G.E no WhatsApp, com itens e quantidades. O nome do cliente foi ocultado." loading="lazy" width="525" height="304"><figcaption>Pedido que o S.A.G.E envia sozinho ao fornecedor pelo WhatsApp. Nome do cliente ocultado.</figcaption></figure>
                         <dl class="meta">
                             <dt>Para quem</dt><dd>Restaurantes e pequenos negócios de alimentação. Em uso diário numa hamburgueria em Pimenta Bueno, RO</dd>
                             <dt>Feito com</dt><dd>Vue.js 3, Spring Boot, PostgreSQL, JasperReports, Docker, Nginx, integração com WhatsApp</dd>
@@ -309,6 +310,17 @@
             </div>
         </section>
 
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona" class="container section">
+            <h2>Como funciona um projeto comigo</h2>
+            <p class="section-lead">Para quem nunca contratou um sistema: três passos, sem surpresa no caminho.</p>
+            <ol class="steps">
+                <li class="card"><span class="step-n" aria-hidden="true">1</span><h3>Conversa</h3><p>Você me conta como o negócio funciona hoje e onde perde tempo ou dinheiro. Pode ser pelo WhatsApp.</p></li>
+                <li class="card"><span class="step-n" aria-hidden="true">2</span><h3>Demonstração</h3><p>Mostro o sistema funcionando com o seu caso, antes de qualquer compromisso.</p></li>
+                <li class="card"><span class="step-n" aria-hidden="true">3</span><h3>Implantação</h3><p>Coloco o sistema no ar com segurança e ajudo a equipe nos primeiros dias de uso.</p></li>
+            </ol>
+        </section>
+
         <!-- CONTATO -->
         <section id="contato" class="container section contact-wrap">
             <div class="contact">
@@ -343,6 +355,6 @@
         <a href="#inicio">Voltar ao topo</a>
     </footer>
 
-    <script src="script.js?v=20261123e"></script>
+    <script src="script.js?v=20261204a"></script>
 </body>
 </html>

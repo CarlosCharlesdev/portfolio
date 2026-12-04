@@ -70,6 +70,18 @@ body {
     color: var(--text);
     -webkit-font-smoothing: antialiased;
 }
+
+/* Print do WhatsApp */
+.shot { margin: 8px 0 20px; max-width: 440px; overflow: hidden; box-shadow: 5px 5px 0 var(--shadow); }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { font-size: 14px; padding: 10px 14px; color: var(--muted); }
+
+/* Como funciona */
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+.steps li { padding: 28px; box-shadow: 5px 5px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.steps h3 { font-size: 24px; }
+.step-n { font-family: var(--pixel); font-size: 22px; width: 44px; height: 44px; display: grid; place-items: center; background: var(--primary); color: var(--on-primary); }
+
 @media (prefers-reduced-motion: no-preference) {
     body { transition: background-color .6s ease, color .6s ease; }
 }
