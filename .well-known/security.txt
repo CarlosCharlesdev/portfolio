@@ -1,0 +1,6 @@
+# Encontrou uma falha de segurança neste site? Obrigado por avisar.
+# Found a security issue on this site? Thanks for reporting it.
+Contact: mailto:carloscharles1616@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://carloscharlesdev.cloud/.well-known/security.txt

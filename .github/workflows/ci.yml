@@ -1,5 +1,6 @@
 # Verificações automáticas a cada push e pull request:
 # 1. HTML válido  2. links quebrados  3. segredos vazados no código
+# 4. Lighthouse: desempenho, acessibilidade, boas práticas e SEO
 name: CI do portfólio
 
 on:
@@ -21,7 +22,7 @@ jobs:
         with:
           node-version: 20
       - name: html-validate
-        run: npx --yes html-validate@9 index.html en/index.html
+        run: npx --yes html-validate@9 index.html en/index.html notas/*.html
 
   links:
     name: Procurar links quebrados
@@ -37,7 +38,7 @@ jobs:
             --exclude 'wa\.me'
             --exclude 'api\.whatsapp\.com'
             --exclude-path _backup_antes_redesign
-            index.html en/index.html
+            index.html en/index.html notas/*.html
           fail: true
 
   segredos:
@@ -51,3 +52,15 @@ jobs:
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  lighthouse:
+    name: Lighthouse (desempenho, acessibilidade, SEO)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true

@@ -2,6 +2,8 @@
 <html lang="pt-BR" data-theme="tarde">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="google-site-verification" content="S7voMLxytN4tfCbfmebJDPP2hp6E7DXvDPyWNDCsf8A">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carlos Charles | Desenvolvedor de Software · Infraestrutura e Segurança</title>
@@ -29,17 +31,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261204b">
-    <script>
-        /* Define o tema antes de pintar a página (evita piscar). */
-        (function () {
-            var escolha = 'auto';
-            try { escolha = localStorage.getItem('tema') || 'auto'; } catch (e) {}
-            var h = new Date().getHours();
-            var auto = h >= 5 && h < 12 ? 'manha' : h >= 12 && h < 18 ? 'tarde' : 'noite';
-            document.documentElement.setAttribute('data-theme', escolha === 'auto' ? auto : escolha);
-        })();
-    </script>
+    <link rel="stylesheet" href="style.css?v=20261204c">
+    <script src="tema.js?v=20261204c"></script>
 </head>
 <body>
 
@@ -57,6 +50,7 @@
                         <li><a href="#trabalhos">Trabalhos</a></li>
                         <li><a href="#caminho">Caminho</a></li>
                         <li><a href="#contato">Contato</a></li>
+                        <li><a href="notas/">Notas</a></li>
                     </ul>
                 </nav>
                 <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
@@ -357,6 +351,6 @@
         <a href="#inicio">Voltar ao topo</a>
     </footer>
 
-    <script src="script.js?v=20261204b"></script>
+    <script src="script.js?v=20261204c"></script>
 </body>
 </html>

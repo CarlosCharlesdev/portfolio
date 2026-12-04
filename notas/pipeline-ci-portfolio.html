@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tarde">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O pipeline de CI do meu portfólio | Carlos Charles</title>
+    <meta name="description" content="Quatro verificações automáticas no GitHub Actions para um site estático: HTML válido, links quebrados, segredos vazados com gitleaks e Lighthouse.">
+    <link rel="canonical" href="https://carloscharlesdev.cloud/notas/pipeline-ci-portfolio.html">
+    <meta property="og:title" content="O pipeline de CI do meu portfólio | Carlos Charles">
+    <meta property="og:description" content="Quatro verificações automáticas no GitHub Actions para um site estático: HTML válido, links quebrados, segredos vazados com gitleaks e Lighthouse.">
+    <meta property="og:image" content="https://carloscharlesdev.cloud/og-image.png">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon-64.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Figtree:wght@400;500;600;700&amp;family=Silkscreen&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css?v=20261204c">
+    <script src="../tema.js?v=20261204c"></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="../" class="brand">
+                <svg class="mug" viewBox="0 0 10 10" width="24" height="24" aria-hidden="true"><rect class="steam" x="3" y="0" width="1" height="1"/><rect class="steam" x="5" y="1" width="1" height="1"/><rect class="steam" x="4" y="2" width="1" height="1"/><rect class="mug-body" x="1" y="3" width="6" height="6"/><rect class="coffee" x="2" y="3" width="4" height="1"/><rect class="mug-body" x="7" y="4" width="2" height="1"/><rect class="mug-body" x="8" y="5" width="1" height="2"/><rect class="mug-body" x="7" y="7" width="2" height="1"/></svg>
+                Carlos Charles
+            </a>
+            <nav aria-label="Notas">
+                <ul class="nav">
+                    <li><a href="./">Notas</a></li>
+                    <li><a href="../">Portfólio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main id="conteudo" class="container">
+        <article class="article">
+            <p class="note-date"><time datetime="2026-12-04">4 dez 2026</time> · DevOps · Segurança</p>
+            <h1>O pipeline de CI do meu portfólio</h1>
+            <p class="lede">Meu portfólio é um site estático: HTML, CSS e um pouco de JavaScript, publicado no GitHub Pages. Parece simples demais para precisar de CI. Mesmo assim, coloquei um pipeline nele, e ele achou um erro logo na primeira execução.</p>
+
+            <h2>Por que um site estático precisa de CI</h2>
+            <p>Num site assim não tem build nem teste quebrando o deploy. Qualquer push vai direto para o ar. Isso é ótimo para a velocidade e péssimo para pegar erro: um link quebrado, um HTML inválido ou uma chave colada sem querer no código também vão direto para o ar.</p>
+            <p>A ideia foi tratar o portfólio como trato um sistema em produção: toda mudança passa por verificações automáticas antes de eu confiar nela.</p>
+
+            <h2>As quatro verificações</h2>
+            <p>O pipeline roda no GitHub Actions a cada push na branch principal e em cada pull request. São quatro jobs independentes, que rodam em paralelo:</p>
+            <pre><code>jobs:
+  html:        # HTML válido (html-validate)
+  links:       # links quebrados (lychee)
+  segredos:    # senhas e chaves vazadas (gitleaks)
+  lighthouse:  # desempenho, acessibilidade e SEO</code></pre>
+            <ul class="pixel-list">
+                <li><span><strong>HTML válido.</strong> O html-validate confere as versões em português e inglês e as páginas de notas.</span></li>
+                <li><span><strong>Links quebrados.</strong> O lychee testa todos os links das páginas. LinkedIn e WhatsApp ficam de fora, porque bloqueiam acesso automático e dariam falso erro.</span></li>
+                <li><span><strong>Segredos vazados.</strong> O gitleaks varre o histórico inteiro do repositório atrás de senhas, tokens e chaves de API. É a verificação que mais importa para mim: um segredo publicado num repositório público precisa ser trocado, não só apagado.</span></li>
+                <li><span><strong>Lighthouse.</strong> Mede desempenho, acessibilidade, boas práticas e SEO. Se acessibilidade ou SEO caírem abaixo de 90, o pipeline falha.</span></li>
+            </ul>
+
+            <h2>O primeiro erro que ele pegou</h2>
+            <p>Antes de subir o pipeline, rodei o validador de HTML na minha máquina. Ele apontou quatro erros iguais: duas listas usavam <code>aria-label</code> sem ter um papel (role) explícito, um uso que leitores de tela podem ignorar. A correção foi adicionar <code>role="list"</code> nelas. Visualmente nada mudou, mas eu não teria percebido o erro sem a ferramenta.</p>
+
+            <h2>Segurança além do pipeline</h2>
+            <p>Aproveitei para deixar o próprio site mais seguro:</p>
+            <ul class="pixel-list">
+                <li><span><strong>Content-Security-Policy</strong> sem <code>unsafe-inline</code>: o navegador só executa scripts que vêm do próprio site. Para isso, tirei o script de tema que estava dentro do HTML e o movi para um arquivo próprio.</span></li>
+                <li><span><strong>security.txt</strong> em <code>/.well-known/security.txt</code>, o padrão para quem encontrar uma falha saber como me avisar.</span></li>
+            </ul>
+
+            <h2>O que fica</h2>
+            <p>Nenhuma dessas ferramentas é complicada. O ganho está em rodarem sozinhas a cada mudança, sem depender de eu lembrar. É o mesmo raciocínio que quero levar para os sistemas em que trabalho: segurança e qualidade como parte do caminho até produção, não como etapa no fim.</p>
+            <p class="back"><a href="./">← Todas as notas</a></p>
+        </article>
+    </main>
+    <footer class="container site-footer">
+        <p>Carlos Charles. Escrito em Porto Velho, com bastante café.</p>
+        <a href="../">Voltar ao portfólio</a>
+    </footer>
+</body>
+</html>

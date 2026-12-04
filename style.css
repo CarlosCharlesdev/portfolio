@@ -332,6 +332,24 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.1; }
 @keyframes letreiro { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ===== Celular ===== */
+
+/* ===== Notas ===== */
+.notes { padding-top: 48px; padding-bottom: 96px; }
+.notes h1, .article h1 { font-size: clamp(36px, 5vw, 54px); margin-bottom: 12px; }
+.notes-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 24px; max-width: 760px; }
+.notes-list li { padding: 28px; box-shadow: 5px 5px 0 var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+.notes-list h2 { font-size: 28px; }
+.notes-list h2 a { color: var(--text); }
+.note-date { font-family: var(--pixel); font-size: 12px; color: var(--accent); }
+.article { max-width: 70ch; padding-top: 48px; padding-bottom: 96px; }
+.article .lede { font-size: 20px; color: var(--muted); margin-bottom: 8px; }
+.article h2 { font-size: 30px; margin: 44px 0 14px; }
+.article p { font-size: 18px; line-height: 1.7; margin-bottom: 16px; }
+.article .pixel-list { margin: 8px 0 20px; font-size: 18px; line-height: 1.6; }
+.article pre { background: var(--band); color: var(--band-text); padding: 18px 20px; overflow-x: auto; border: 2px solid var(--border); box-shadow: 5px 5px 0 var(--shadow); margin: 8px 0 24px; font-size: 15px; line-height: 1.5; }
+.article code { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: .92em; }
+.article .back { margin-top: 40px; }
+
 @media (max-width: 640px) {
     body { font-size: 16px; padding-bottom: 76px; }
 

@@ -2,6 +2,8 @@
 <html lang="en" data-theme="tarde">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Carlos Charles | Software Developer · Infrastructure and Security</title>
     <meta name="description" content="Carlos Charles, software developer in Porto Velho, Brazil: Java and Spring Boot back end, Linux infrastructure with Docker and Nginx, and security. Works on a tax ERP used by city governments at E&amp;L and built S.A.G.E, an ERP running in production for restaurants.">
@@ -28,17 +30,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=20261204b">
-    <script>
-        /* Sets the theme before the page paints (avoids a flash). */
-        (function () {
-            var escolha = 'auto';
-            try { escolha = localStorage.getItem('tema') || 'auto'; } catch (e) {}
-            var h = new Date().getHours();
-            var auto = h >= 5 && h < 12 ? 'manha' : h >= 12 && h < 18 ? 'tarde' : 'noite';
-            document.documentElement.setAttribute('data-theme', escolha === 'auto' ? auto : escolha);
-        })();
-    </script>
+    <link rel="stylesheet" href="../style.css?v=20261204c">
+    <script src="../tema.js?v=20261204c"></script>
 </head>
 <body>
 
@@ -56,6 +49,7 @@
                         <li><a href="#trabalhos">Work</a></li>
                         <li><a href="#caminho">Experience</a></li>
                         <li><a href="#contato">Contact</a></li>
+                        <li><a href="../notas/">Notes (PT)</a></li>
                     </ul>
                 </nav>
                 <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR">PT</a>
@@ -355,6 +349,6 @@
         <a href="#inicio">Back to top</a>
     </footer>
 
-    <script src="../script.js?v=20261204b"></script>
+    <script src="../script.js?v=20261204c"></script>
 </body>
 </html>

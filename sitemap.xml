@@ -12,4 +12,6 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://carloscharlesdev.cloud/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://carloscharlesdev.cloud/en/"/>
   </url>
+  <url><loc>https://carloscharlesdev.cloud/notas/</loc></url>
+  <url><loc>https://carloscharlesdev.cloud/notas/pipeline-ci-portfolio.html</loc></url>
 </urlset>
