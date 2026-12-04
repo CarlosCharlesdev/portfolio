@@ -71,3 +71,21 @@
     const ano = document.getElementById('ano');
     if (ano) ano.textContent = new Date().getFullYear();
 })();
+
+// Primeira visita: um balão aponta para a escolha da versão do site (negócio ou recrutador).
+// Some ao clicar, tocar ou rolar a página, e não volta a aparecer.
+(function () {
+    const dica = document.getElementById('dica-versao');
+    if (!dica) return;
+    try { if (localStorage.getItem('versaoVista')) return; localStorage.setItem('versaoVista', '1'); } catch (e) { return; }
+    dica.hidden = false;
+    const esconder = () => {
+        dica.hidden = true;
+        window.removeEventListener('scroll', aoRolar);
+        document.removeEventListener('pointerdown', esconder);
+    };
+    const aoRolar = () => { if (window.scrollY > 120) esconder(); };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    document.addEventListener('pointerdown', esconder);
+    setTimeout(esconder, 12000);
+})();
