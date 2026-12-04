@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css?v=20261204a">
+    <link rel="stylesheet" href="../style.css?v=20261204b">
     <script>
         /* Sets the theme before the page paints (avoids a flash). */
         (function () {
@@ -121,7 +121,10 @@
 
             <div class="projects">
                 <article class="project">
-                    <div class="project-img card"><img src="../sage.jpg" alt="S.A.G.E recipe costing screen, with cost, sale price, profit and food cost for each item (interface in Portuguese)" loading="lazy" width="1520" height="950"></div>
+                    <div class="project-media">
+                        <div class="project-img card"><img src="../sage.jpg" alt="S.A.G.E recipe costing screen, with cost, sale price, profit and food cost for each item (interface in Portuguese)" loading="lazy" width="1520" height="950"></div>
+                        <figure class="shot card"><img src="../sage-whatsapp.jpg" alt="Purchase order sent automatically by S.A.G.E on WhatsApp, with items and quantities. The client name is hidden." loading="lazy" width="525" height="304"><figcaption>An order S.A.G.E sends to a supplier on WhatsApp by itself (in Portuguese). Client name hidden.</figcaption></figure>
+                    </div>
                     <div class="project-body">
                         <p class="badge"><span class="status-dot" aria-hidden="true"></span>In production, with an active client</p>
                         <h3>S.A.G.E</h3>
@@ -141,7 +144,6 @@
                             <li>Multi-tenant, and I built the whole cycle: data modeling, REST API, interface and infrastructure</li>
                             <li>Infrastructure on a Linux VPS: Docker Compose with automatic restarts, the back end as a systemd service that comes back on its own in under a minute after a server reboot, Nginx with HTTPS, scripted deploys, pg_dump backups and credentials kept out of the code</li>
                         </ul>
-                        <figure class="shot card"><img src="../sage-whatsapp.jpg" alt="Purchase order sent automatically by S.A.G.E on WhatsApp, with items and quantities. The client name is hidden." loading="lazy" width="525" height="304"><figcaption>An order S.A.G.E sends to a supplier on WhatsApp by itself (in Portuguese). Client name hidden.</figcaption></figure>
                         <dl class="meta">
                             <dt>Built for</dt><dd>Restaurants and small food businesses. In daily use at a burger restaurant in Pimenta Bueno, Brazil</dd>
                             <dt>Built with</dt><dd>Vue.js 3, Spring Boot, PostgreSQL, JasperReports, Docker, Nginx, WhatsApp integration</dd>
@@ -353,6 +355,6 @@
         <a href="#inicio">Back to top</a>
     </footer>
 
-    <script src="../script.js?v=20261204a"></script>
+    <script src="../script.js?v=20261204b"></script>
 </body>
 </html>
